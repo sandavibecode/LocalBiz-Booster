@@ -1,5 +1,6 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, jsonify
 from outscraper_client import OutscraperClient
+from v0_client import V0Client
 
 app = Flask(__name__, template_folder='../../frontend/templates', static_folder='../../frontend/static')
 
@@ -18,6 +19,22 @@ def index():
                 # This will catch the error if the API key is missing.
                 return render_template('index.html', error=str(e))
     return render_template('index.html', businesses=[], query=None)
+
+@app.route('/generate-demo', methods=['POST'])
+def generate_demo():
+    data = request.get_json()
+    prompt = data.get('prompt')
+    business_name = data.get('businessName')
+
+    print(f"Received request to generate demo for: {business_name}")
+
+    try:
+        v0_client = V0Client()
+        generated_html = v0_client.generate_page(prompt)
+        return jsonify({"status": "success", "html": generated_html})
+    except (ValueError, RuntimeError) as e:
+        # Catches V0_API_KEY missing error and API call errors
+        return jsonify({"status": "error", "message": str(e)}), 500
 
 if __name__ == '__main__':
     app.run(debug=True)

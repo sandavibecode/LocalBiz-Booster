@@ -28,15 +28,17 @@
                     <th>Address</th>
                     <th>Phone</th>
                     <th>Category</th>
+                    <th>Action</th>
                 </tr>
             </thead>
             <tbody>
                 {% for business in businesses %}
-                <tr>
+                <tr data-name="{{ business.name }}" data-address="{{ business.full_address }}" data-phone="{{ business.phone }}" data-category="{{ business.category }}">
                     <td>{{ business.name }}</td>
                     <td>{{ business.full_address }}</td>
                     <td>{{ business.phone }}</td>
                     <td>{{ business.category }}</td>
+                    <td><button class="generate-demo-btn">Generate Demo</button></td>
                 </tr>
                 {% endfor %}
             </tbody>
@@ -44,6 +46,33 @@
     {% elif query %}
         <p>No businesses found without a website for "{{ query }}".</p>
     {% endif %}
+
+    <div id="demo-generation-form-container" style="display: none; margin-top: 2em; padding: 1em; border: 1px solid #ccc;">
+        <h2>Generate Demo for <span id="business-name-placeholder"></span></h2>
+        <p><strong>Address:</strong> <span id="business-address-placeholder"></span></p>
+        <p><strong>Phone:</strong> <span id="business-phone-placeholder"></span></p>
+        <p><strong>Category:</strong> <span id="business-category-placeholder"></span></p>
+
+        <form id="demo-generation-form">
+            <input type="hidden" id="business-name-input" name="business-name">
+            <label for="prompt-textarea">Prompt:</label><br>
+            <textarea name="prompt" id="prompt-textarea" rows="10" cols="80" placeholder="e.g., A modern website for a bakery, with a photo gallery and a contact form."></textarea><br>
+            <button type="submit">Generate</button>
+            <button type="button" id="cancel-generation-btn">Cancel</button>
+        </form>
+    </div>
+
+    <div id="loading-indicator" style="display: none; margin-top: 1em;">
+        <p><strong>Generating demo... This may take a moment. Please wait.</strong></p>
+    </div>
+
+    <div id="demo-preview-container" style="display: none; margin-top: 2em; padding: 1em; border: 1px solid #ccc;">
+        <h2>Demo Preview</h2>
+        <button type-button" id="close-preview-btn">Close Preview</button>
+        <div id="demo-preview-content" style="margin-top: 1em; border: 1px solid #eee; padding: 1em; background-color: #fff; color: #000;">
+            <!-- Generated HTML will be injected here -->
+        </div>
+    </div>
 
     <script src="{{ url_for('static', filename='main.js') }}"></script>
 </body>
