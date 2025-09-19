@@ -1,0 +1,40 @@
+body {
+    font-family: sans-serif;
+    margin: 2em;
+    color: #333;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background-color: #f2f2f2;
+    cursor: pointer;
+}
+
+.table-sortable th.th-sort-asc::after,
+.table-sortable th.th-sort-desc::after {
+    content: "";
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 5px;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+}
+
+.table-sortable th.th-sort-asc::after {
+    border-bottom: 4px solid #333;
+}
+
+.table-sortable th.th-sort-desc::after {
+    border-top: 4px solid #333;
+}

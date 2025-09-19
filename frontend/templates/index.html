@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalBiz Booster</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>LocalBiz Booster</h1>
+    <p>Find local businesses without a website.</p>
+
+    <form method="POST">
+        <input type="text" name="query" placeholder="e.g., bakeries in London" value="{{ query or '' }}" required>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if error %}
+        <p style="color: red;">Error: {{ error }}</p>
+    {% endif %}
+
+    {% if businesses %}
+        <h2>Results for "{{ query }}"</h2>
+        <table class="table-sortable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Address</th>
+                    <th>Phone</th>
+                    <th>Category</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for business in businesses %}
+                <tr>
+                    <td>{{ business.name }}</td>
+                    <td>{{ business.full_address }}</td>
+                    <td>{{ business.phone }}</td>
+                    <td>{{ business.category }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% elif query %}
+        <p>No businesses found without a website for "{{ query }}".</p>
+    {% endif %}
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
